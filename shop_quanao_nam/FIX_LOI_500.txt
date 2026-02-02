@@ -1,0 +1,38 @@
+========================================
+HƯỚNG DẪN SỬA LỖI HTTP 500
+========================================
+
+Nếu bạn gặp lỗi HTTP 500, làm theo các bước sau:
+
+1. KIỂM TRA XAMPP
+   - Mở XAMPP Control Panel
+   - Đảm bảo Apache và MySQL đều đang chạy (nút "Stop" màu đỏ)
+   - Nếu chưa chạy, click "Start" cho cả 2
+
+2. KIỂM TRA LỖI CỤ THỂ
+   - Mở trình duyệt, vào: http://localhost/shop_quanao_nam/test.php
+   - File này sẽ hiển thị chi tiết lỗi và hướng dẫn sửa
+
+3. CÀI ĐẶT DATABASE
+   - Nếu database chưa tồn tại, vào: http://localhost/shop_quanao_nam/install.php
+   - Hoặc vào: http://localhost/shop_quanao_nam/test.php để xem hướng dẫn
+
+4. KIỂM TRA LOG LỖI
+   - Mở file: /Applications/XAMPP/xamppfiles/logs/error_log
+   - Tìm dòng lỗi gần nhất để biết nguyên nhân
+
+5. NẾU VẪN LỖI
+   - Xóa cache trình duyệt (Ctrl+Shift+Delete)
+   - Restart Apache trong XAMPP
+   - Thử lại: http://localhost/shop_quanao_nam/test.php
+
+========================================
+CÁC FILE QUAN TRỌNG:
+========================================
+
+- test.php          → Kiểm tra lỗi chi tiết
+- install.php       → Cài đặt database tự động
+- index.php         → Trang chủ
+- config/db.php     → Cấu hình database
+
+========================================

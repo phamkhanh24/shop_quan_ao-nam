@@ -1,0 +1,74 @@
+========================================
+HƯỚNG DẪN – SHOP QUẦN ÁO NAM
+========================================
+
+1. YÊU CẦU
+   - XAMPP (Apache + MySQL)
+   - PHP 7.4+
+
+2. CÁCH CHẠY (TỰ ĐỘNG CÀI ĐẶT)
+
+   a) Bật XAMPP: mở Control Panel → Start Apache và MySQL.
+
+   b) Mở trình duyệt, vào:
+      http://localhost/shop_quanao_nam/
+
+   c) Lần đầu truy cập:
+      - Nếu chưa có database, web sẽ tự chuyển sang trang cài đặt (install.php).
+      - Install tạo database "shop_quanao_nam", các bảng và dữ liệu mẫu.
+      - Sau đó tự chuyển về trang chủ và hiển thị "Cài đặt thành công!".
+
+   d) Nếu báo lỗi kết nối DB:
+      - Kiểm tra MySQL đã chạy trong XAMPP.
+      - Vào thẳng: http://localhost/shop_quanao_nam/install.php
+        để chạy cài đặt thủ công.
+
+   e) Để có 24 sản phẩm mẫu (áo, quần, áo khoác...):
+      - Chạy lại: http://localhost/shop_quanao_nam/install.php
+      - Install sẽ tạo lại bảng products và chèn 24 sản phẩm.
+
+3. CẤU HÌNH DATABASE (config/db.php)
+
+   Mặc định XAMPP:
+   - Host: localhost
+   - User: root
+   - Pass: (để trống)
+   - Database: shop_quanao_nam
+
+   Đổi mật khẩu MySQL hoặc database khác thì sửa trong config/db.php.
+
+4. TÀI KHOẢN ADMIN (Quản trị web & hóa đơn)
+
+   - Sau khi chạy install, tạo sẵn tài khoản admin:
+     Username: admin
+     Mật khẩu: admin123
+
+   - Đăng nhập bằng admin → tự chuyển vào Trang quản trị.
+   - Trang quản trị: Dashboard (thống kê), Đơn hàng & Hóa đơn (danh sách, xem chi tiết, cập nhật trạng thái).
+   - Trên trang chủ, khi đăng nhập admin sẽ có link "Trang quản trị" trên menu.
+
+5. TÍNH NĂNG
+
+   - Trang chủ: danh sách sản phẩm
+   - Chi tiết sản phẩm, thêm vào giỏ, tăng/giảm số lượng trong giỏ
+   - Giỏ hàng: xem, xóa, thanh toán
+   - Thanh toán: COD hoặc Chuyển khoản (có QR tượng trưng), lịch sử đơn hàng, hóa đơn
+   - Đăng ký / Đăng nhập / Đăng xuất
+
+6. CẤU TRÚC CHÍNH
+
+   config/db.php    Cấu hình DB
+   install.php      Cài đặt DB + dữ liệu mẫu (tự chạy khi cần)
+   index.php        Trang chủ
+   product.php      Chi tiết sản phẩm
+   cart.php         Giỏ hàng (tăng/giảm SL)
+   checkout.php     Thanh toán (COD / Chuyển khoản), QR, thành công
+   order-history.php  Lịch sử đơn hàng
+   invoice.php      Hóa đơn (user: đơn của mình; admin: mọi đơn)
+   login.php        Đăng nhập (admin → chuyển vào admin)
+   register.php     Đăng ký
+   logout.php       Đăng xuất
+   admin/           Khu vực quản trị (Dashboard, Đơn hàng & Hóa đơn)
+   database.sql     File SQL tham khảo (có thể import tay trong phpMyAdmin)
+
+========================================
